@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ULTRON AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #090909;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+      padding: 30px;
+      border: 1px solid #6b1717;
+      border-radius: 18px;
+      background: #151515;
+      box-shadow: 0 0 25px #4b1010;
+    }
+
+    h1 {
+      color: #ff3333;
+      letter-spacing: 4px;
+    }
+
+    p {
+      color: #aaa;
+    }
+
+    #status {
+      margin: 25px 0;
+      color: #ff7777;
+    }
+
+    button {
+      padding: 13px 24px;
+      margin: 7px;
+      border: 1px solid #ff3333;
+      border-radius: 8px;
+      background: #8b1111;
+      color: white;
+      font-size: 16px;
+    }
+
+    button:active {
+      background: #c52222;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>ULTRON AI</h1>
+    <p>Your Personal AI Assistant</p>
+    <div id="status">SYSTEM ONLINE</div>
+    <button onclick="showStatus()">Initialize</button>
+    <button onclick="speak()">Voice Test</button>
+  </main>
+
+  <script>
+    function showStatus() {
+      document.getElementById("status").textContent =
+        "ULTRON SYSTEM INITIALIZED";
+    }
+
+    function speak() {
+      if ("speechSynthesis" in window) {
+        const message = new SpeechSynthesisUtterance(
+          "Hello. I am Ultron. Your personal assistant."
+        );
+        message.lang = "en-US";
+        speechSynthesis.speak(message);
+      } else {
+        alert("Voice is not supported in this browser.");
+      }
+    }
+  </script>
+</body>
+</html>
