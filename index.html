@@ -1,92 +1,348 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ULTRON AI</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #090909;
-      color: white;
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .container {
-      width: 90%;
-      max-width: 600px;
-      text-align: center;
-      padding: 30px;
-      border: 1px solid #6b1717;
-      border-radius: 18px;
-      background: #151515;
-      box-shadow: 0 0 25px #4b1010;
-    }
-
-    h1 {
-      color: #ff3333;
-      letter-spacing: 4px;
-    }
-
-    p {
-      color: #aaa;
-    }
-
-    #status {
-      margin: 25px 0;
-      color: #ff7777;
-    }
-
-    button {
-      padding: 13px 24px;
-      margin: 7px;
-      border: 1px solid #ff3333;
-      border-radius: 8px;
-      background: #8b1111;
-      color: white;
-      font-size: 16px;
-    }
-
-    button:active {
-      background: #c52222;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTRON AI</title>
+<style>
+:root{
+  --red:#ff1738;
+  --bg:#07080d;
+  --panel:#101119;
+  --line:#49202c;
+  --text:#f4f4fa;
+  --muted:#a6a7b5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+.topbar{
+  height:92px;display:flex;align-items:center;
+  justify-content:space-between;padding:12px 24px;
+  border-bottom:1px solid #43202b;
+  background:linear-gradient(180deg,#101018,#08090e);
+  position:relative;
+}
+.dots{display:flex;gap:12px}
+.dot{width:15px;height:15px;border-radius:50%}
+.red{background:#ff253d}.yellow{background:#ffc329}
+.green{background:#00c853}
+.online{
+  border:1px solid #333541;border-radius:30px;
+  padding:12px 20px;font-size:14px;
+}
+.online span{color:#00e66b}
+.logo{
+  position:absolute;left:50%;top:4px;transform:translateX(-50%);
+  width:82px;height:82px;display:grid;place-items:center;
+  clip-path:polygon(50% 0,100% 82%,50% 100%,0 82%);
+  background:linear-gradient(145deg,#aeb5c8,#292d3b 45%,#ff1838);
+  filter:drop-shadow(0 0 12px #ff1738);
+}
+.logo b{
+  width:65px;height:65px;display:grid;place-items:center;
+  clip-path:polygon(50% 0,100% 82%,50% 100%,0 82%);
+  background:#090a10;font-size:31px;
+  text-shadow:0 0 12px #fff;
+}
+.topright{display:flex;align-items:center;gap:14px}
+.topright select,.profile{
+  background:#101119;border:1px solid #383846;
+  color:white;border-radius:28px;padding:11px 15px;
+}
+.profile{cursor:pointer}
+.layout{display:flex;min-height:calc(100vh - 92px)}
+.sidebar{
+  width:275px;flex-shrink:0;padding:28px 16px;
+  background:#0c0d14;border-right:1px solid #34202a;
+  display:flex;flex-direction:column;gap:10px;
+}
+.nav{
+  border:1px solid transparent;background:transparent;
+  padding:15px 16px;border-radius:16px;text-align:left;
+  font-size:15px;color:#e7e7ee;display:flex;gap:14px;
+  align-items:center;
+}
+.nav .ico{font-size:23px;width:27px;text-align:center}
+.nav.active,.nav:hover{
+  background:linear-gradient(90deg,#5a101e,#1b0d15);
+  border-color:#ff2444;box-shadow:0 0 15px #ff173844;
+}
+.premium{
+  margin-top:auto;border:1px solid #a52b43;
+  border-radius:18px;text-align:center;padding:18px 8px;
+  color:#ffd34e;background:#120d15;
+  box-shadow:0 0 14px #ff173822;
+}
+.premium strong{display:block;font-size:19px}
+.premium small{color:#ddd;display:block;margin-top:7px}
+main{flex:1;min-width:0;padding:26px}
+.welcome{
+  min-height:116px;border:1px solid #52212e;
+  border-radius:23px;padding:22px 34px;
+  background:linear-gradient(110deg,#141018,#0c0d14 65%,#25101a);
+  box-shadow:0 0 16px #ff17381a;
+  position:relative;overflow:hidden;
+}
+.welcome:before{
+  content:"";position:absolute;left:28px;top:23px;
+  height:66px;width:6px;border-radius:5px;background:var(--red);
+}
+.welcome h1{margin:0 0 8px 38px;font-size:25px}
+.welcome p{margin:0 0 0 38px;color:#b9b9c8}
+.chat-area{min-height:390px;padding:28px 8px 15px}
+.message{display:flex;gap:16px;align-items:flex-start}
+.avatar{
+  width:72px;height:72px;border-radius:50%;
+  display:grid;place-items:center;font-size:34px;
+  border:3px solid #ff2547;background:#090a12;
+  box-shadow:0 0 12px #ff173866;flex-shrink:0;
+}
+.bubble{
+  max-width:620px;background:#20202c;
+  border:1px solid #393947;border-radius:22px;
+  padding:20px 24px;line-height:1.7;
+}
+.bubble p{margin:0 0 10px}
+.bubble ul{padding-left:0;list-style:none;margin:10px 0}
+.bubble li{margin:4px 0}
+.check{color:#ff304c;margin-right:9px}
+.time{color:#888;margin:9px 0 0 90px;font-size:13px}
+.composer{
+  display:flex;align-items:center;gap:12px;
+  padding:9px 12px;border:1px solid #9a243d;
+  border-radius:50px;box-shadow:0 0 17px #ff173833;
+  background:#090a10;
+}
+.typeicon{font-size:22px;padding:8px}
+.composer input{
+  flex:1;min-width:0;background:transparent;
+  border:0;outline:0;color:white;padding:14px 5px;
+}
+.round{
+  width:58px;height:58px;border:0;border-radius:50%;
+  background:linear-gradient(145deg,#ff3852,#a90020);
+  font-size:23px;box-shadow:0 0 13px #ff173866;
+}
+.round:hover{filter:brightness(1.2)}
+.section{
+  display:none;margin-top:22px;padding:24px;
+  background:#11121b;border:1px solid #49202c;
+  border-radius:18px;min-height:200px;
+}
+.section.show{display:block}
+.section h2{margin-top:0}
+.action{
+  border:1px solid #a62a43;background:#1b1018;
+  border-radius:12px;padding:12px 16px;margin:7px 5px 7px 0;
+}
+.action:hover{background:#451321}
+.status{color:#00e68a;margin-top:14px}
+@media(max-width:760px){
+ .topbar{height:76px;padding:10px 14px}
+ .logo{width:62px;height:62px}
+ .logo b{width:49px;height:49px;font-size:25px}
+ .online{font-size:11px;padding:9px}
+ .topright select{max-width:90px;padding:8px}
+ .profile{font-size:12px;padding:8px}
+ .layout{min-height:calc(100vh - 76px)}
+ .sidebar{width:65px;padding:18px 6px;gap:12px}
+ .nav{justify-content:center;padding:13px 4px}
+ .nav .label,.premium{display:none}
+ .nav .ico{font-size:22px}
+ main{padding:14px 10px}
+ .welcome{padding:19px 12px;min-height:100px}
+ .welcome h1{font-size:19px;margin-left:28px}
+ .welcome p{font-size:13px;margin-left:28px}
+ .welcome:before{left:15px}
+ .chat-area{min-height:380px;padding:25px 2px}
+ .avatar{width:48px;height:48px;font-size:25px}
+ .bubble{padding:14px;font-size:14px}
+ .time{margin-left:62px}
+ .composer{gap:5px;padding:6px}
+ .round{width:43px;height:43px;font-size:18px}
+ .typeicon{display:none}
+}
+</style>
 </head>
 <body>
-  <main class="container">
-    <h1>ULTRON AI</h1>
-    <p>Your Personal AI Assistant</p>
-    <div id="status">SYSTEM ONLINE</div>
-    <button onclick="showStatus()">Initialize</button>
-    <button onclick="speak()">Voice Test</button>
-  </main>
+<header class="topbar">
+ <div class="dots">
+  <span class="dot red"></span><span class="dot yellow"></span>
+  <span class="dot green"></span>
+ </div>
+ <div class="online"><span>●</span> Online</div>
+ <div class="logo"><b>U</b></div>
+ <div class="topright">
+  <select id="language" onchange="changeLanguage()">
+   <option value="বাংলা">🌐 বাংলা</option>
+   <option value="English">🌐 English</option>
+   <option value="हिन्दी">🌐 हिन्दी</option>
+   <option value="Español">🌐 Español</option>
+   <option value="Français">🌐 Français</option>
+  </select>
+  <button class="profile" onclick="showSection('profile')">◉ Profile⌄</button>
+ </div>
+</header>
 
-  <script>
-    function showStatus() {
-      document.getElementById("status").textContent =
-        "ULTRON SYSTEM INITIALIZED";
-    }
+<div class="layout">
+ <aside class="sidebar">
+  <button class="nav active" onclick="showSection('home',this)"><span class="ico">⌂</span><span class="label">Home</span></button>
+  <button class="nav" onclick="showSection('chat',this)"><span class="ico">☏</span><span class="label">Chat Assistant</span></button>
+  <button class="nav" onclick="showSection('youtube',this)"><span class="ico">▶</span><span class="label">YouTube Studio</span></button>
+  <button class="nav" onclick="showSection('research',this)"><span class="ico">⌕</span><span class="label">Research Assistant</span></button>
+  <button class="nav" onclick="showSection('settings',this)"><span class="ico">⚙</span><span class="label">Settings</span></button>
+  <button class="nav" onclick="showSection('about',this)"><span class="ico">ⓘ</span><span class="label">About ULTRON</span></button>
+  <button class="nav" onclick="showSection('memory',this)"><span class="ico">▥</span><span class="label">Memory & History</span></button>
+  <div class="premium"><strong>♛ Premium AI</strong><small>Powered by Innovation</small></div>
+ </aside>
 
-    function speak() {
-      if ("speechSynthesis" in window) {
-        const message = new SpeechSynthesisUtterance(
-          "Hello. I am Ultron. Your personal assistant."
-        );
-        message.lang = "en-US";
-        speechSynthesis.speak(message);
-      } else {
-        alert("Voice is not supported in this browser.");
-      }
-    }
-  </script>
+ <main>
+  <div class="welcome">
+   <h1 id="greeting">Hello!</h1>
+   <p>How can I help you today?</p>
+  </div>
+
+  <section id="home" class="section show">
+   <div class="chat-area">
+    <div class="message">
+     <div class="avatar">U</div>
+     <div>
+      <div class="bubble">
+       <p>Hi! I'm ULTRON AI 👋</p>
+       <p>Your smart assistant is ready!</p>
+       <ul>
+        <li><span class="check">☑</span>Chat in any language</li>
+        <li><span class="check">☑</span>Get help with studies & projects</li>
+        <li><span class="check">☑</span>Create & edit YouTube videos</li>
+        <li><span class="check">☑</span>Research, analyze and more...</li>
+       </ul>
+       Just ask me anything! 😊
+      </div>
+      <div class="time">ULTRON AI</div>
+     </div>
+    </div>
+   </div>
+   <div class="composer">
+    <span class="typeicon">⌨</span>
+    <input id="message" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMessage()">
+    <button class="round" title="Voice input" onclick="startMic()">🎙</button>
+    <button class="round" title="Send" onclick="sendMessage()">➤</button>
+   </div>
+  </section>
+
+  <section id="chat" class="section">
+   <h2>Chat Assistant</h2>
+   <p>Talk to ULTRON in your preferred language.</p>
+   <button class="action" onclick="document.getElementById('message').focus();showSection('home')">Open Chat</button>
+  </section>
+
+  <section id="youtube" class="section">
+   <h2>▶ YouTube Studio</h2>
+   <p>Your future video creation workspace.</p>
+   <button class="action" onclick="alert('Video creation will be connected in a future update.')">Create Video</button>
+   <button class="action" onclick="alert('Thumbnail tools will be connected in a future update.')">Thumbnail Studio</button>
+   <p class="status">Workspace UI ready — video automation not connected yet.</p>
+  </section>
+
+  <section id="research" class="section">
+   <h2>Research Assistant</h2>
+   <p>Research tools will be connected here.</p>
+   <button class="action" onclick="alert('Research AI needs a secure AI connection.')">Start Research</button>
+  </section>
+
+  <section id="settings" class="section">
+   <h2>Settings</h2>
+   <button class="action" onclick="testVoice()">Female Voice Test</button>
+   <button class="action" onclick="initialize()">Initialize System</button>
+   <p id="systemStatus" class="status">System is waiting.</p>
+  </section>
+
+  <section id="about" class="section">
+   <h2>About ULTRON AI</h2>
+   <p>Your personal multi-language AI assistant interface.</p>
+   <p>Version 1.0 — Interface prototype</p>
+  </section>
+
+  <section id="memory" class="section">
+   <h2>Memory & History</h2>
+   <p>Conversation history will be added when storage is connected.</p>
+  </section>
+
+  <section id="profile" class="section">
+   <h2>Assistant Profile</h2>
+   <p>ULTRON AI — Personal Assistant</p>
+   <p>Language: <span id="profileLang">বাংলা</span></p>
+  </section>
+ </main>
+</div>
+
+<script>
+function showSection(id,btn){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));
+ const target=document.getElementById(id);
+ if(target)target.classList.add('show');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+function initialize(){
+ document.getElementById('systemStatus').textContent='✓ ULTRON interface initialized successfully.';
+}
+function changeLanguage(){
+ const lang=document.getElementById('language').value;
+ document.getElementById('profileLang').textContent=lang;
+ document.getElementById('greeting').textContent=
+ lang==='বাংলা'?'স্বাগতম!':lang==='हिन्दी'?'नमस्ते!':'Hello!';
+}
+function testVoice(){
+ if(!('speechSynthesis' in window)){
+  alert('Voice test is not supported in this browser.');return;
+ }
+ speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance('Hello! I am Ultron, your personal assistant.');
+ msg.lang='en-US';
+ const voices=speechSynthesis.getVoices();
+ const female=voices.find(v=>/female|woman|samantha|zira|aria|jenny/i.test(v.name));
+ if(female)msg.voice=female;
+ msg.rate=0.92;msg.pitch=1.08;
+ speechSynthesis.speak(msg);
+}
+function startMic(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){alert('Voice input is not supported in this browser.');return;}
+ const rec=new SpeechRecognition();
+ rec.lang='bn-IN';rec.onresult=e=>{
+  document.getElementById('message').value=e.results[0][0].transcript;
+ };
+ rec.onerror=()=>alert('Microphone could not start. Check browser permission.');
+ rec.start();
+}
+function sendMessage(){
+ const input=document.getElementById('message');
+ const value=input.value.trim();
+ if(!value)return;
+ const area=document.querySelector('#home .chat-area');
+ const row=document.createElement('div');
+ row.className='message';
+ row.style.marginTop='18px';
+ const bubble=document.createElement('div');
+ bubble.className='bubble';
+ bubble.textContent=value;
+ row.appendChild(bubble);
+ area.appendChild(row);
+ input.value='';
+ const reply=document.createElement('p');
+ reply.style.color='#ff8295';
+ reply.style.margin='16px 0 0 8px';
+ reply.textContent='ULTRON interface is working. Connect an AI service to enable intelligent replies.';
+ area.appendChild(reply);
+}
+</script>
 </body>
 </html>
