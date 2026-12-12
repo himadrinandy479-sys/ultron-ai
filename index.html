@@ -1,348 +1,359 @@
 
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080f20">
 <title>ULTRON AI</title>
 <style>
 :root{
-  --red:#ff1738;
-  --bg:#07080d;
-  --panel:#101119;
-  --line:#49202c;
-  --text:#f4f4fa;
-  --muted:#a6a7b5;
+ --bg:#080f20;
+ --panel:#101a30;
+ --panel2:#17243d;
+ --navy:#193b72;
+ --blue:#4b8dff;
+ --glow:#79aaff;
+ --border:#263d70;
+ --text:#f4f7ff;
+ --muted:#b5c3dc;
+ --gold:#ffd47a;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;min-height:100vh;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;overflow-x:hidden
 }
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
 .topbar{
-  height:92px;display:flex;align-items:center;
-  justify-content:space-between;padding:12px 24px;
-  border-bottom:1px solid #43202b;
-  background:linear-gradient(180deg,#101018,#08090e);
-  position:relative;
+ height:90px;position:fixed;top:0;left:0;right:0;z-index:5;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 18px;background:#0d1729;
+ border-bottom:1px solid var(--border)
 }
-.dots{display:flex;gap:12px}
-.dot{width:15px;height:15px;border-radius:50%}
-.red{background:#ff253d}.yellow{background:#ffc329}
-.green{background:#00c853}
-.online{
-  border:1px solid #333541;border-radius:30px;
-  padding:12px 20px;font-size:14px;
+.top-left,.top-right{display:flex;align-items:center;gap:12px}
+.dots{display:flex;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%}
+.dot.red{background:#ff5555}
+.dot.yellow{background:#ffc52e}
+.dot.green{background:#00d56b}
+.online,.language,.profile,.menu-btn{
+ border:1px solid #3b5278;border-radius:28px;
+ background:#15233b;padding:11px 13px;color:white
 }
-.online span{color:#00e66b}
+.online span{color:#00df83}
 .logo{
-  position:absolute;left:50%;top:4px;transform:translateX(-50%);
-  width:82px;height:82px;display:grid;place-items:center;
-  clip-path:polygon(50% 0,100% 82%,50% 100%,0 82%);
-  background:linear-gradient(145deg,#aeb5c8,#292d3b 45%,#ff1838);
-  filter:drop-shadow(0 0 12px #ff1738);
+ position:absolute;left:50%;top:50%;
+ transform:translate(-50%,-50%);
+ width:76px;height:82px;
+ clip-path:polygon(50% 0,100% 84%,50% 100%,0 84%);
+ background:linear-gradient(145deg,#b6d3ff,#315eae 55%,#4b8dff);
+ filter:drop-shadow(0 0 12px #4b8dff)
 }
-.logo b{
-  width:65px;height:65px;display:grid;place-items:center;
-  clip-path:polygon(50% 0,100% 82%,50% 100%,0 82%);
-  background:#090a10;font-size:31px;
-  text-shadow:0 0 12px #fff;
+.logo-inner{
+ position:absolute;inset:5px;
+ clip-path:polygon(50% 0,100% 84%,50% 100%,0 84%);
+ background:#101a30;display:grid;place-items:center;
+ font-size:36px;font-weight:bold
 }
-.topright{display:flex;align-items:center;gap:14px}
-.topright select,.profile{
-  background:#101119;border:1px solid #383846;
-  color:white;border-radius:28px;padding:11px 15px;
+.language select{
+ background:transparent;color:white;border:0;outline:0;
+ max-width:110px
 }
-.profile{cursor:pointer}
-.layout{display:flex;min-height:calc(100vh - 92px)}
+.language option{background:#15233b;color:white}
+.menu-btn{display:none;font-size:22px}
 .sidebar{
-  width:275px;flex-shrink:0;padding:28px 16px;
-  background:#0c0d14;border-right:1px solid #34202a;
-  display:flex;flex-direction:column;gap:10px;
+ position:fixed;z-index:8;top:90px;bottom:0;left:0;
+ width:250px;padding:20px 14px;background:#0c1526;
+ border-right:1px solid var(--border);
+ display:flex;flex-direction:column;
+ transition:transform .28s ease
 }
-.nav{
-  border:1px solid transparent;background:transparent;
-  padding:15px 16px;border-radius:16px;text-align:left;
-  font-size:15px;color:#e7e7ee;display:flex;gap:14px;
-  align-items:center;
+.nav-item{
+ display:flex;align-items:center;gap:16px;width:100%;
+ padding:14px 16px;margin-bottom:7px;
+ border:0;border-radius:12px;background:transparent;
+ color:#dce7fa;text-align:left;font-size:15px
 }
-.nav .ico{font-size:23px;width:27px;text-align:center}
-.nav.active,.nav:hover{
-  background:linear-gradient(90deg,#5a101e,#1b0d15);
-  border-color:#ff2444;box-shadow:0 0 15px #ff173844;
+.nav-item .ico{width:24px;text-align:center;font-size:20px}
+.nav-item.active,.nav-item:hover{
+ background:linear-gradient(90deg,#193b72,#14233c);
+ border-left:3px solid var(--blue);color:white
 }
 .premium{
-  margin-top:auto;border:1px solid #a52b43;
-  border-radius:18px;text-align:center;padding:18px 8px;
-  color:#ffd34e;background:#120d15;
-  box-shadow:0 0 14px #ff173822;
+ margin-top:auto;padding:17px;border:1px solid #705b35;
+ border-radius:15px;background:linear-gradient(135deg,#282016,#171c2a)
 }
-.premium strong{display:block;font-size:19px}
-.premium small{color:#ddd;display:block;margin-top:7px}
-main{flex:1;min-width:0;padding:26px}
+.premium strong{color:var(--gold)}
+.premium p{font-size:12px;color:#d1c3a8;margin-bottom:0}
+.overlay{
+ display:none;position:fixed;inset:90px 0 0;
+ background:#0009;z-index:7
+}
+main{
+ margin-left:250px;padding:128px 24px 110px;
+ max-width:1200px;margin-right:auto
+}
 .welcome{
-  min-height:116px;border:1px solid #52212e;
-  border-radius:23px;padding:22px 34px;
-  background:linear-gradient(110deg,#141018,#0c0d14 65%,#25101a);
-  box-shadow:0 0 16px #ff17381a;
-  position:relative;overflow:hidden;
+ position:relative;overflow:hidden;padding:32px 35px;
+ margin-bottom:35px;border:1px solid var(--border);
+ border-radius:30px;
+ background:linear-gradient(110deg,#101b31,#192b4b)
+}
+.welcome:after{
+ content:"";position:absolute;right:-60px;top:-100px;
+ width:260px;height:260px;border:2px solid var(--blue);
+ border-radius:50%;opacity:.2;
+ box-shadow:0 0 40px var(--blue)
 }
 .welcome:before{
-  content:"";position:absolute;left:28px;top:23px;
-  height:66px;width:6px;border-radius:5px;background:var(--red);
+ content:"";position:absolute;left:26px;top:28px;bottom:28px;
+ width:7px;border-radius:10px;background:var(--blue);
+ box-shadow:0 0 14px var(--blue)
 }
-.welcome h1{margin:0 0 8px 38px;font-size:25px}
-.welcome p{margin:0 0 0 38px;color:#b9b9c8}
-.chat-area{min-height:390px;padding:28px 8px 15px}
-.message{display:flex;gap:16px;align-items:flex-start}
+.welcome h1,.welcome p{margin-left:25px}
+.welcome h1{font-size:30px;margin-top:0}
+.welcome p{color:var(--muted);font-size:18px;margin-bottom:0}
+.chat-panel{
+ min-height:400px;padding:38px 28px;
+ border:1px solid #2b3c5b;border-radius:28px;
+ background:#101827
+}
+.bot-row{display:flex;align-items:flex-start;gap:20px;max-width:700px}
 .avatar{
-  width:72px;height:72px;border-radius:50%;
-  display:grid;place-items:center;font-size:34px;
-  border:3px solid #ff2547;background:#090a12;
-  box-shadow:0 0 12px #ff173866;flex-shrink:0;
+ flex:0 0 80px;width:80px;height:80px;
+ border:4px solid var(--blue);border-radius:50%;
+ display:grid;place-items:center;font-size:38px;
+ box-shadow:0 0 18px #4b8dff55
 }
-.bubble{
-  max-width:620px;background:#20202c;
-  border:1px solid #393947;border-radius:22px;
-  padding:20px 24px;line-height:1.7;
+.message{
+ background:#1b2942;border:1px solid #344d77;
+ border-radius:26px;padding:22px 25px;
+ line-height:1.8;font-size:18px
 }
-.bubble p{margin:0 0 10px}
-.bubble ul{padding-left:0;list-style:none;margin:10px 0}
-.bubble li{margin:4px 0}
-.check{color:#ff304c;margin-right:9px}
-.time{color:#888;margin:9px 0 0 90px;font-size:13px}
+.message h2{font-size:22px;margin:0 0 10px}
+.message p{margin:8px 0}
+.tick{color:var(--glow)}
 .composer{
-  display:flex;align-items:center;gap:12px;
-  padding:9px 12px;border:1px solid #9a243d;
-  border-radius:50px;box-shadow:0 0 17px #ff173833;
-  background:#090a10;
+ position:fixed;z-index:4;bottom:0;left:250px;right:0;
+ padding:13px 18px;background:#0d1729;
+ border-top:1px solid var(--border)
 }
-.typeicon{font-size:22px;padding:8px}
+.composer-inner{
+ max-width:1000px;margin:auto;display:flex;gap:9px
+}
 .composer input{
-  flex:1;min-width:0;background:transparent;
-  border:0;outline:0;color:white;padding:14px 5px;
+ flex:1;min-width:0;padding:15px 18px;border-radius:28px;
+ background:#1b2942;border:1px solid #40567b;
+ color:white;outline:0
 }
-.round{
-  width:58px;height:58px;border:0;border-radius:50%;
-  background:linear-gradient(145deg,#ff3852,#a90020);
-  font-size:23px;box-shadow:0 0 13px #ff173866;
+.action-btn{
+ width:47px;height:47px;border-radius:50%;
+ border:1px solid #40567b;background:#1b2942;font-size:20px
 }
-.round:hover{filter:brightness(1.2)}
-.section{
-  display:none;margin-top:22px;padding:24px;
-  background:#11121b;border:1px solid #49202c;
-  border-radius:18px;min-height:200px;
-}
-.section.show{display:block}
-.section h2{margin-top:0}
-.action{
-  border:1px solid #a62a43;background:#1b1018;
-  border-radius:12px;padding:12px 16px;margin:7px 5px 7px 0;
-}
-.action:hover{background:#451321}
-.status{color:#00e68a;margin-top:14px}
-@media(max-width:760px){
- .topbar{height:76px;padding:10px 14px}
- .logo{width:62px;height:62px}
- .logo b{width:49px;height:49px;font-size:25px}
- .online{font-size:11px;padding:9px}
- .topright select{max-width:90px;padding:8px}
- .profile{font-size:12px;padding:8px}
- .layout{min-height:calc(100vh - 76px)}
- .sidebar{width:65px;padding:18px 6px;gap:12px}
- .nav{justify-content:center;padding:13px 4px}
- .nav .label,.premium{display:none}
- .nav .ico{font-size:22px}
- main{padding:14px 10px}
- .welcome{padding:19px 12px;min-height:100px}
- .welcome h1{font-size:19px;margin-left:28px}
- .welcome p{font-size:13px;margin-left:28px}
- .welcome:before{left:15px}
- .chat-area{min-height:380px;padding:25px 2px}
- .avatar{width:48px;height:48px;font-size:25px}
- .bubble{padding:14px;font-size:14px}
- .time{margin-left:62px}
- .composer{gap:5px;padding:6px}
- .round{width:43px;height:43px;font-size:18px}
- .typeicon{display:none}
+.send{background:#2868d9;border:0;box-shadow:0 0 12px #2868d955}
+@media(max-width:700px){
+ .topbar{height:90px;padding:0 9px}
+ .dots{display:none}
+ .online{font-size:12px;padding:9px}
+ .logo{width:66px;height:74px}
+ .logo-inner{font-size:32px}
+ .top-left,.top-right{gap:5px}
+ .language{padding:10px 7px;font-size:12px}
+ .language select{max-width:80px;font-size:12px}
+ .profile{display:none}
+ .menu-btn{display:block;padding:8px 12px}
+ .sidebar{top:90px;width:260px;transform:translateX(-105%)}
+ .sidebar.open{transform:translateX(0)}
+ .overlay.show{display:block}
+ main{margin:0;padding:116px 14px 105px}
+ .welcome{padding:25px 18px;margin-bottom:24px}
+ .welcome h1{font-size:25px}
+ .welcome p{font-size:16px}
+ .welcome:before{left:14px;top:22px;bottom:22px}
+ .welcome h1,.welcome p{margin-left:20px}
+ .chat-panel{padding:23px 13px}
+ .bot-row{gap:11px}
+ .avatar{flex-basis:55px;width:55px;height:55px;font-size:27px}
+ .message{padding:16px 14px;font-size:16px}
+ .message h2{font-size:19px}
+ .composer{left:0;padding:10px}
+ .composer-inner{gap:6px}
+ .composer input{padding:13px 10px;font-size:14px}
+ .action-btn{width:42px;height:42px;font-size:17px}
 }
 </style>
 </head>
 <body>
+
 <header class="topbar">
- <div class="dots">
-  <span class="dot red"></span><span class="dot yellow"></span>
-  <span class="dot green"></span>
+ <div class="top-left">
+  <button class="menu-btn" id="menuBtn">☰</button>
+  <div class="dots">
+   <span class="dot red"></span>
+   <span class="dot yellow"></span>
+   <span class="dot green"></span>
+  </div>
+  <div class="online"><span>●</span> Online</div>
  </div>
- <div class="online"><span>●</span> Online</div>
- <div class="logo"><b>U</b></div>
- <div class="topright">
-  <select id="language" onchange="changeLanguage()">
-   <option value="বাংলা">🌐 বাংলা</option>
-   <option value="English">🌐 English</option>
-   <option value="हिन्दी">🌐 हिन्दी</option>
-   <option value="Español">🌐 Español</option>
-   <option value="Français">🌐 Français</option>
-  </select>
-  <button class="profile" onclick="showSection('profile')">◉ Profile⌄</button>
+ <div class="logo"><div class="logo-inner">U</div></div>
+ <div class="top-right">
+  <label class="language">
+   <select id="languageSelect" aria-label="Language">
+    <option value="bn">বাংলা</option>
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="de">Deutsch</option>
+    <option value="ar">العربية</option>
+    <option value="zh">中文</option>
+    <option value="ja">日本語</option>
+    <option value="pt">Português</option>
+    <option value="ru">Русский</option>
+    <option value="it">Italiano</option>
+   </select>
+  </label>
+  <button class="profile">◎ Profile⌄</button>
  </div>
 </header>
 
-<div class="layout">
- <aside class="sidebar">
-  <button class="nav active" onclick="showSection('home',this)"><span class="ico">⌂</span><span class="label">Home</span></button>
-  <button class="nav" onclick="showSection('chat',this)"><span class="ico">☏</span><span class="label">Chat Assistant</span></button>
-  <button class="nav" onclick="showSection('youtube',this)"><span class="ico">▶</span><span class="label">YouTube Studio</span></button>
-  <button class="nav" onclick="showSection('research',this)"><span class="ico">⌕</span><span class="label">Research Assistant</span></button>
-  <button class="nav" onclick="showSection('settings',this)"><span class="ico">⚙</span><span class="label">Settings</span></button>
-  <button class="nav" onclick="showSection('about',this)"><span class="ico">ⓘ</span><span class="label">About ULTRON</span></button>
-  <button class="nav" onclick="showSection('memory',this)"><span class="ico">▥</span><span class="label">Memory & History</span></button>
-  <div class="premium"><strong>♛ Premium AI</strong><small>Powered by Innovation</small></div>
- </aside>
+<div class="overlay" id="overlay"></div>
 
- <main>
-  <div class="welcome">
-   <h1 id="greeting">Hello!</h1>
-   <p>How can I help you today?</p>
+<aside class="sidebar" id="sidebar">
+ <button class="nav-item active"><span class="ico">⌂</span><span data-key="home">Home</span></button>
+ <button class="nav-item"><span class="ico">☏</span><span data-key="chat">Chat Assistant</span></button>
+ <button class="nav-item"><span class="ico">▶</span><span data-key="youtube">YouTube Studio</span></button>
+ <button class="nav-item"><span class="ico">⌕</span><span data-key="research">Research Assistant</span></button>
+ <button class="nav-item"><span class="ico">⚙</span><span data-key="settings">Settings</span></button>
+ <button class="nav-item"><span class="ico">ⓘ</span><span data-key="about">About ULTRON</span></button>
+ <button class="nav-item"><span class="ico">▤</span><span data-key="history">Memory & History</span></button>
+ <div class="premium">
+  <strong>♛ ULTRON AI</strong>
+  <p>Powered by Innovation</p>
+ </div>
+</aside>
+
+<main>
+ <section class="welcome">
+  <h1 id="greeting">হ্যালো! 👋</h1>
+  <p id="welcomeText">আজ আমি তোমাকে কীভাবে সাহায্য করতে পারি?</p>
+ </section>
+ <section class="chat-panel" id="chatPanel">
+  <div class="bot-row">
+   <div class="avatar">U</div>
+   <div class="message" id="welcomeMessage">
+    <h2>হাই! আমি ULTRON AI 👋</h2>
+    <p>তোমার স্মার্ট অ্যাসিস্ট্যান্ট প্রস্তুত!</p>
+    <p><span class="tick">☑</span> যেকোনো ভাষায় কথা বলো</p>
+    <p><span class="tick">☑</span> পড়াশোনা ও প্রজেক্টে সাহায্য</p>
+    <p><span class="tick">☑</span> YouTube ভিডিও তৈরি ও সম্পাদনা</p>
+    <p><span class="tick">☑</span> রিসার্চ, বিশ্লেষণ এবং আরও অনেক কিছু...</p>
+    <p>আমাকে যেকোনো প্রশ্ন করো! 😊</p>
+   </div>
   </div>
+ </section>
+</main>
 
-  <section id="home" class="section show">
-   <div class="chat-area">
-    <div class="message">
-     <div class="avatar">U</div>
-     <div>
-      <div class="bubble">
-       <p>Hi! I'm ULTRON AI 👋</p>
-       <p>Your smart assistant is ready!</p>
-       <ul>
-        <li><span class="check">☑</span>Chat in any language</li>
-        <li><span class="check">☑</span>Get help with studies & projects</li>
-        <li><span class="check">☑</span>Create & edit YouTube videos</li>
-        <li><span class="check">☑</span>Research, analyze and more...</li>
-       </ul>
-       Just ask me anything! 😊
-      </div>
-      <div class="time">ULTRON AI</div>
-     </div>
-    </div>
-   </div>
-   <div class="composer">
-    <span class="typeicon">⌨</span>
-    <input id="message" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMessage()">
-    <button class="round" title="Voice input" onclick="startMic()">🎙</button>
-    <button class="round" title="Send" onclick="sendMessage()">➤</button>
-   </div>
-  </section>
-
-  <section id="chat" class="section">
-   <h2>Chat Assistant</h2>
-   <p>Talk to ULTRON in your preferred language.</p>
-   <button class="action" onclick="document.getElementById('message').focus();showSection('home')">Open Chat</button>
-  </section>
-
-  <section id="youtube" class="section">
-   <h2>▶ YouTube Studio</h2>
-   <p>Your future video creation workspace.</p>
-   <button class="action" onclick="alert('Video creation will be connected in a future update.')">Create Video</button>
-   <button class="action" onclick="alert('Thumbnail tools will be connected in a future update.')">Thumbnail Studio</button>
-   <p class="status">Workspace UI ready — video automation not connected yet.</p>
-  </section>
-
-  <section id="research" class="section">
-   <h2>Research Assistant</h2>
-   <p>Research tools will be connected here.</p>
-   <button class="action" onclick="alert('Research AI needs a secure AI connection.')">Start Research</button>
-  </section>
-
-  <section id="settings" class="section">
-   <h2>Settings</h2>
-   <button class="action" onclick="testVoice()">Female Voice Test</button>
-   <button class="action" onclick="initialize()">Initialize System</button>
-   <p id="systemStatus" class="status">System is waiting.</p>
-  </section>
-
-  <section id="about" class="section">
-   <h2>About ULTRON AI</h2>
-   <p>Your personal multi-language AI assistant interface.</p>
-   <p>Version 1.0 — Interface prototype</p>
-  </section>
-
-  <section id="memory" class="section">
-   <h2>Memory & History</h2>
-   <p>Conversation history will be added when storage is connected.</p>
-  </section>
-
-  <section id="profile" class="section">
-   <h2>Assistant Profile</h2>
-   <p>ULTRON AI — Personal Assistant</p>
-   <p>Language: <span id="profileLang">বাংলা</span></p>
-  </section>
- </main>
+<div class="composer">
+ <div class="composer-inner">
+  <button class="action-btn" title="Attachment">＋</button>
+  <input id="messageInput" placeholder="ULTRON AI-কে মেসেজ লেখো...">
+  <button class="action-btn" id="micBtn" title="Voice input">🎙</button>
+  <button class="action-btn send" id="sendBtn" title="Send">➤</button>
+ </div>
 </div>
 
 <script>
-function showSection(id,btn){
- document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));
- const target=document.getElementById(id);
- if(target)target.classList.add('show');
- document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
- if(btn)btn.classList.add('active');
+const T={
+bn:{g:"হ্যালো! 👋",w:"আজ আমি তোমাকে কীভাবে সাহায্য করতে পারি?",home:"হোম",chat:"চ্যাট অ্যাসিস্ট্যান্ট",youtube:"ইউটিউব স্টুডিও",research:"রিসার্চ অ্যাসিস্ট্যান্ট",settings:"সেটিংস",about:"ULTRON সম্পর্কে",history:"মেমোরি ও ইতিহাস",title:"হাই! আমি ULTRON AI 👋",ready:"তোমার স্মার্ট অ্যাসিস্ট্যান্ট প্রস্তুত!",any:"যেকোনো ভাষায় কথা বলো",study:"পড়াশোনা ও প্রজেক্টে সাহায্য",videos:"YouTube ভিডিও তৈরি ও সম্পাদনা",extra:"রিসার্চ, বিশ্লেষণ এবং আরও অনেক কিছু...",ask:"আমাকে যেকোনো প্রশ্ন করো! 😊",placeholder:"ULTRON AI-কে মেসেজ লেখো..."},
+en:{g:"Hello! 👋",w:"How can I help you today?",home:"Home",chat:"Chat Assistant",youtube:"YouTube Studio",research:"Research Assistant",settings:"Settings",about:"About ULTRON",history:"Memory & History",title:"Hi! I'm ULTRON AI 👋",ready:"Your smart assistant is ready!",any:"Chat in any language",study:"Help with studies & projects",videos:"Create & edit YouTube videos",extra:"Research, analyze and more...",ask:"Just ask me anything! 😊",placeholder:"Message ULTRON AI..."},
+hi:{g:"नमस्ते! 👋",w:"आज मैं आपकी कैसे मदद कर सकता हूँ?",home:"होम",chat:"चैट असिस्टेंट",youtube:"YouTube स्टूडियो",research:"रिसर्च असिस्टेंट",settings:"सेटिंग्स",about:"ULTRON के बारे में",history:"मेमोरी और इतिहास",title:"नमस्ते! मैं ULTRON AI हूँ 👋",ready:"आपका स्मार्ट असिस्टेंट तैयार है!",any:"किसी भी भाषा में चैट करें",study:"पढ़ाई और प्रोजेक्ट में मदद",videos:"YouTube वीडियो बनाएँ और संपादित करें",extra:"रिसर्च, विश्लेषण और बहुत कुछ...",ask:"मुझसे कुछ भी पूछें! 😊",placeholder:"ULTRON AI को संदेश लिखें..."},
+es:{g:"¡Hola! 👋",w:"¿Cómo puedo ayudarte hoy?",home:"Inicio",chat:"Asistente de chat",youtube:"Estudio de YouTube",research:"Asistente de investigación",settings:"Configuración",about:"Acerca de ULTRON",history:"Memoria e historial",title:"¡Hola! Soy ULTRON AI 👋",ready:"¡Tu asistente inteligente está listo!",any:"Chatea en cualquier idioma",study:"Ayuda con estudios y proyectos",videos:"Crear y editar vídeos de YouTube",extra:"Investigar, analizar y más...",ask:"¡Pregúntame lo que quieras! 😊",placeholder:"Escribe a ULTRON AI..."},
+fr:{g:"Bonjour ! 👋",w:"Comment puis-je vous aider aujourd'hui ?",home:"Accueil",chat:"Assistant de chat",youtube:"Studio YouTube",research:"Assistant de recherche",settings:"Paramètres",about:"À propos d'ULTRON",history:"Mémoire et historique",title:"Salut ! Je suis ULTRON AI 👋",ready:"Votre assistant intelligent est prêt !",any:"Discutez dans n'importe quelle langue",study:"Aide aux études et projets",videos:"Créer et modifier des vidéos YouTube",extra:"Rechercher, analyser et plus encore...",ask:"Posez-moi vos questions ! 😊",placeholder:"Écrire à ULTRON AI..."},
+de:{g:"Hallo! 👋",w:"Wie kann ich dir heute helfen?",home:"Startseite",chat:"Chat-Assistent",youtube:"YouTube Studio",research:"Recherche-Assistent",settings:"Einstellungen",about:"Über ULTRON",history:"Speicher und Verlauf",title:"Hallo! Ich bin ULTRON AI 👋",ready:"Dein intelligenter Assistent ist bereit!",any:"Chatte in jeder Sprache",study:"Hilfe bei Lernen und Projekten",videos:"YouTube-Videos erstellen und bearbeiten",extra:"Recherchieren, analysieren und mehr...",ask:"Frag mich einfach! 😊",placeholder:"Nachricht an ULTRON AI..."},
+ar:{g:"مرحباً! 👋",w:"كيف يمكنني مساعدتك اليوم؟",home:"الرئيسية",chat:"مساعد المحادثة",youtube:"استوديو يوتيوب",research:"مساعد البحث",settings:"الإعدادات",about:"حول ULTRON",history:"الذاكرة والسجل",title:"مرحباً! أنا ULTRON AI 👋",ready:"مساعدك الذكي جاهز!",any:"تحدث بأي لغة",study:"المساعدة في الدراسة والمشاريع",videos:"إنشاء وتحرير فيديوهات يوتيوب",extra:"البحث والتحليل والمزيد...",ask:"اسألني أي شيء! 😊",placeholder:"اكتب رسالة إلى ULTRON AI..."},
+zh:{g:"你好！👋",w:"今天我能为你做些什么？",home:"主页",chat:"聊天助手",youtube:"YouTube 工作室",research:"研究助手",settings:"设置",about:"关于 ULTRON",history:"记忆与历史",title:"你好！我是 ULTRON AI 👋",ready:"你的智能助手已准备就绪！",any:"使用任何语言聊天",study:"学习和项目帮助",videos:"创建和编辑 YouTube 视频",extra:"研究、分析及更多...",ask:"随时向我提问！😊",placeholder:"给 ULTRON AI 发消息..."},
+ja:{g:"こんにちは！👋",w:"今日はどのようにお手伝いできますか？",home:"ホーム",chat:"チャットアシスタント",youtube:"YouTube スタジオ",research:"リサーチアシスタント",settings:"設定",about:"ULTRONについて",history:"メモリーと履歴",title:"こんにちは！ULTRON AIです 👋",ready:"スマートアシスタントの準備ができました！",any:"あらゆる言語でチャット",study:"勉強とプロジェクトをサポート",videos:"YouTube動画の作成と編集",extra:"調査、分析など...",ask:"何でも聞いてください！😊",placeholder:"ULTRON AIにメッセージ..."},
+pt:{g:"Olá! 👋",w:"Como posso ajudar você hoje?",home:"Início",chat:"Assistente de chat",youtube:"Estúdio do YouTube",research:"Assistente de pesquisa",settings:"Configurações",about:"Sobre o ULTRON",history:"Memória e histórico",title:"Olá! Sou o ULTRON AI 👋",ready:"Seu assistente inteligente está pronto!",any:"Converse em qualquer idioma",study:"Ajuda com estudos e projetos",videos:"Criar e editar vídeos do YouTube",extra:"Pesquisar, analisar e muito mais...",ask:"Pergunte qualquer coisa! 😊",placeholder:"Mensagem para ULTRON AI..."},
+ru:{g:"Привет! 👋",w:"Чем я могу помочь сегодня?",home:"Главная",chat:"Чат-помощник",youtube:"Студия YouTube",research:"Исследовательский помощник",settings:"Настройки",about:"Об ULTRON",history:"Память и история",title:"Привет! Я ULTRON AI 👋",ready:"Ваш умный помощник готов!",any:"Общайтесь на любом языке",study:"Помощь с учёбой и проектами",videos:"Создание и редактирование видео YouTube",extra:"Исследования, анализ и многое другое...",ask:"Спрашивайте о чём угодно! 😊",placeholder:"Сообщение ULTRON AI..."},
+it:{g:"Ciao! 👋",w:"Come posso aiutarti oggi?",home:"Home",chat:"Assistente chat",youtube:"Studio YouTube",research:"Assistente di ricerca",settings:"Impostazioni",about:"Informazioni su ULTRON",history:"Memoria e cronologia",title:"Ciao! Sono ULTRON AI 👋",ready:"Il tuo assistente intelligente è pronto!",any:"Chatta in qualsiasi lingua",study:"Aiuto per studio e progetti",videos:"Crea e modifica video YouTube",extra:"Ricerca, analisi e altro...",ask:"Chiedimi qualsiasi cosa! 😊",placeholder:"Scrivi a ULTRON AI..."}
+};
+
+const sidebar=document.getElementById("sidebar");
+const overlay=document.getElementById("overlay");
+function openMenu(){sidebar.classList.add("open");overlay.classList.add("show")}
+function closeMenu(){sidebar.classList.remove("open");overlay.classList.remove("show")}
+document.getElementById("menuBtn").onclick=()=>sidebar.classList.contains("open")?closeMenu():openMenu();
+overlay.onclick=closeMenu;
+
+let startX=0,startY=0;
+document.addEventListener("touchstart",e=>{
+ startX=e.touches[0].clientX;startY=e.touches[0].clientY;
+},{passive:true});
+document.addEventListener("touchend",e=>{
+ let dx=e.changedTouches[0].clientX-startX;
+ let dy=e.changedTouches[0].clientY-startY;
+ if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy))return;
+ if(startX<35&&dx>0)openMenu();
+ else if(sidebar.classList.contains("open")&&dx<0)closeMenu();
+},{passive:true});
+
+function setLanguage(lang){
+ const t=T[lang]||T.en;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.getElementById("greeting").textContent=t.g;
+ document.getElementById("welcomeText").textContent=t.w;
+ document.getElementById("messageInput").placeholder=t.placeholder;
+ document.querySelectorAll("[data-key]").forEach(el=>{
+  el.textContent=t[el.dataset.key]||el.textContent;
+ });
+ document.getElementById("welcomeMessage").innerHTML=`
+ <h2>${t.title}</h2><p>${t.ready}</p>
+ <p><span class="tick">☑</span> ${t.any}</p>
+ <p><span class="tick">☑</span> ${t.study}</p>
+ <p><span class="tick">☑</span> ${t.videos}</p>
+ <p><span class="tick">☑</span> ${t.extra}</p>
+ <p>${t.ask}</p>`;
 }
-function initialize(){
- document.getElementById('systemStatus').textContent='✓ ULTRON interface initialized successfully.';
-}
-function changeLanguage(){
- const lang=document.getElementById('language').value;
- document.getElementById('profileLang').textContent=lang;
- document.getElementById('greeting').textContent=
- lang==='বাংলা'?'স্বাগতম!':lang==='हिन्दी'?'नमस्ते!':'Hello!';
-}
-function testVoice(){
- if(!('speechSynthesis' in window)){
-  alert('Voice test is not supported in this browser.');return;
- }
- speechSynthesis.cancel();
- const msg=new SpeechSynthesisUtterance('Hello! I am Ultron, your personal assistant.');
- msg.lang='en-US';
- const voices=speechSynthesis.getVoices();
- const female=voices.find(v=>/female|woman|samantha|zira|aria|jenny/i.test(v.name));
- if(female)msg.voice=female;
- msg.rate=0.92;msg.pitch=1.08;
- speechSynthesis.speak(msg);
-}
-function startMic(){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognition){alert('Voice input is not supported in this browser.');return;}
- const rec=new SpeechRecognition();
- rec.lang='bn-IN';rec.onresult=e=>{
-  document.getElementById('message').value=e.results[0][0].transcript;
+document.getElementById("languageSelect").onchange=e=>setLanguage(e.target.value);
+setLanguage("bn");
+
+document.querySelectorAll(".nav-item").forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll(".nav-item").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");closeMenu();
  };
- rec.onerror=()=>alert('Microphone could not start. Check browser permission.');
- rec.start();
-}
+});
+
 function sendMessage(){
- const input=document.getElementById('message');
- const value=input.value.trim();
- if(!value)return;
- const area=document.querySelector('#home .chat-area');
- const row=document.createElement('div');
- row.className='message';
- row.style.marginTop='18px';
- const bubble=document.createElement('div');
- bubble.className='bubble';
- bubble.textContent=value;
- row.appendChild(bubble);
- area.appendChild(row);
- input.value='';
- const reply=document.createElement('p');
- reply.style.color='#ff8295';
- reply.style.margin='16px 0 0 8px';
- reply.textContent='ULTRON interface is working. Connect an AI service to enable intelligent replies.';
- area.appendChild(reply);
+ const input=document.getElementById("messageInput");
+ const value=input.value.trim();if(!value)return;
+ const user=document.createElement("div");
+ user.style.cssText="margin:22px 0 18px auto;padding:14px 18px;max-width:80%;width:max-content;background:#193b72;border:1px solid #4b8dff;border-radius:20px;overflow-wrap:anywhere";
+ user.textContent=value;
+ document.getElementById("chatPanel").appendChild(user);
+ input.value="";
+ const reply=document.createElement("div");
+ reply.style.cssText="margin:10px 0 10px 75px;padding:15px 18px;max-width:85%;background:#1b2942;border-radius:18px;line-height:1.6";
+ reply.textContent="ULTRON AI এখনও আসল AI সার্ভিসের সঙ্গে যুক্ত নয়। সংযোগ করার পর আমি তোমার প্রশ্নের উত্তর দিতে পারব।";
+ document.getElementById("chatPanel").appendChild(reply);
+ window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
 }
+document.getElementById("sendBtn").onclick=sendMessage;
+document.getElementById("messageInput").onkeydown=e=>{if(e.key==="Enter")sendMessage()};
+
+document.getElementById("micBtn").onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert("এই ব্রাউজারে Voice Input সমর্থিত নয়।");return}
+ const rec=new SR();
+ const lang=document.getElementById("languageSelect").value;
+ rec.lang=lang==="bn"?"bn-IN":lang==="hi"?"hi-IN":lang==="en"?"en-US":lang;
+ rec.onresult=e=>document.getElementById("messageInput").value=e.results[0][0].transcript;
+ rec.start();
+};
 </script>
 </body>
 </html>
